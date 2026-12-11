@@ -37,6 +37,8 @@ export default function setup(ctx: PluginContext): PluginInstance {
         docsUrl: 'https://docs.github.com/rest',
         baseUrl: 'https://api.github.com',
         allowedHosts: ['api.github.com', 'uploads.github.com'],
+        // Signed redirect targets (Actions logs and artifacts, release assets, archives): fetched without credentials.
+        downloadHosts: ['*.githubusercontent.com', 'codeload.github.com', '*.blob.core.windows.net'],
         outputPreviews: [{
           origin: 'https://api.github.com',
           method: 'GET',

@@ -34,6 +34,4 @@ Browser sign-in and device-code connections default to `repo read:user`; `read:o
 
 ## Redirects and Actions logs
 
-When a log-download request returns HTTP 302, `call` and `call_operation` return the redirect status and `location` header rather than following it to the log body.
-
-An absolute `location` URL can be requested through this connection only if it uses HTTPS and its host is `api.github.com` or `uploads.github.com`. Other hosts are rejected. For a signed download URL on another host, use a separate HTTPS client without GitHub credentials, if available. The plugin cannot retrieve that destination through this connection.
+Log, artifact, release-asset and archive downloads answer with a redirect to a short-lived signed URL. Pass `follow_redirects: true` to `call` or `call_operation` to get the content in one step. Switchboard follows the redirect to GitHub's download hosts (`*.githubusercontent.com`, `codeload.github.com` and `*.blob.core.windows.net`) without sending your GitHub credentials. This needs a Switchboard version with redirect following; older versions return the redirect status and `location` header instead.

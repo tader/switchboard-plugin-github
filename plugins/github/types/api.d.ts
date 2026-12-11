@@ -202,6 +202,8 @@ export interface ServiceDefinition {
      * Defaults to the host of baseUrl.
      */
     allowedHosts?: string[] | ((conn: Connection) => string[]);
+    /** Credential-free HTTPS redirect targets for opt-in MCP downloads; same patterns as allowedHosts. */
+    downloadHosts?: string[] | ((conn: Connection) => string[]);
     /**
      * OpenAPI (3.x) or Swagger (2.0) document: a URL, or the parsed document.
      * When its server is a placeholder or not an allowed host, the connection's base URL is used instead.
