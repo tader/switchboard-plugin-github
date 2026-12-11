@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/tader/switchboard-plugin-github/compare/v1.2.0...v1.3.0) (2026-12-11)
+
+
+### Features
+
+* add GitHub API usage guide ([#6](https://github.com/tader/switchboard-plugin-github/issues/6)) ([185ecb1](https://github.com/tader/switchboard-plugin-github/commit/185ecb187e220d8b492711b663052fefa052b5d9))
+
 ## [1.2.0](https://github.com/tader/switchboard-plugin-github/compare/v1.1.0...v1.2.0) (2026-11-27)
 
 
