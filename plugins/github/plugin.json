@@ -1,7 +1,7 @@
 {
   "id": "github",
   "name": "GitHub",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "GitHub with a personal access token, browser sign-in or a device code.",
   "dependencies": [
     "oauth2",
