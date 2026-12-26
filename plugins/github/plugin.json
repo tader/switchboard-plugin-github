@@ -3,26 +3,64 @@
   "name": "GitHub",
   "version": "1.3.0",
   "description": "GitHub with a personal access token, browser sign-in or a device code.",
-  "dependencies": [
-    "oauth2",
-    "api-key"
-  ],
   "icon": "icon.svg",
-  "settings": [
-    {
-      "key": "clientId",
-      "label": "OAuth app client ID",
-      "description": "From a GitHub OAuth app. Enables browser sign-in, and sign-in with a code when device flow is enabled for the app."
-    },
-    {
-      "key": "clientSecret",
-      "label": "OAuth app client secret",
-      "type": "secret",
-      "description": "Needed for browser sign-in only."
-    }
-  ],
-  "dependencyVersions": {
-    "oauth2": "^1.0.0",
-    "api-key": "^1.0.0"
+  "main": "isolated.ts",
+  "permissions": {
+    "version": 1,
+    "required": [
+      {
+        "type": "network.http",
+        "rules": [
+          {
+            "origin": "https://api.github.com",
+            "path": "/",
+            "methods": [
+              "GET",
+              "HEAD",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ],
+            "hostApi": {
+              "identityPath": "/user",
+              "personalToken": true,
+              "uploadOrigin": "https://uploads.github.com",
+              "signIn": {
+                "authorizeUrl": "https://github.com/login/oauth/authorize",
+                "tokenUrl": "https://github.com/login/oauth/access_token",
+                "deviceUrl": "https://github.com/login/device/code",
+                "confidential": true,
+                "scopes": [
+                  "repo",
+                  "public_repo",
+                  "repo:status",
+                  "repo_deployment",
+                  "repo:invite",
+                  "security_events",
+                  "read:user",
+                  "user:email",
+                  "read:org",
+                  "read:project",
+                  "gist",
+                  "workflow",
+                  "read:packages",
+                  "write:packages",
+                  "notifications"
+                ],
+                "defaults": [
+                  "repo",
+                  "read:user"
+                ]
+              },
+              "reference": {
+                "url": "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json",
+                "format": "json"
+              }
+            }
+          }
+        ]
+      }
+    ]
   }
 }
