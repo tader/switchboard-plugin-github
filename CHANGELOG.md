@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.0](https://github.com/tader/switchboard-plugin-github/compare/v1.3.0...v2.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* move authenticated API requests to the isolated host API ([#10](https://github.com/tader/switchboard-plugin-github/issues/10))
+
+### Features
+
+* declare GitHub download hosts for credential-free redirects ([#8](https://github.com/tader/switchboard-plugin-github/issues/8)) ([066d171](https://github.com/tader/switchboard-plugin-github/commit/066d171eefdfe2b04736fd33bd889076405d04a6))
+* move authenticated API requests to the isolated host API ([#10](https://github.com/tader/switchboard-plugin-github/issues/10)) ([6823d02](https://github.com/tader/switchboard-plugin-github/commit/6823d0261509fcd03a29767aab62581a65c3e503))
+
 ## [1.3.0](https://github.com/tader/switchboard-plugin-github/compare/v1.2.0...v1.3.0) (2026-12-11)
 
 
