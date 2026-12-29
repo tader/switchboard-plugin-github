@@ -1,11 +1,5 @@
 # Calling the GitHub API
 
-## Sign-in and permissions
-
-A personal token works without an OAuth app. For browser sign-in, save the OAuth app client ID and secret in plugin settings and register the displayed callback URL. Device sign-in requires the client ID and device flow enabled on the app. Choose the smallest set of approved scopes under Advanced.
-
-The host sends authenticated requests to api.github.com and allows POST uploads to uploads.github.com. The API reference comes from raw.githubusercontent.com. Redirects are returned to the caller. Never forward a token to a download URL. Activity output previews are unavailable in this version.
-
 ## Finding REST operations
 
 The plugin uses GitHub's upstream REST OpenAPI document directly, without a plugin-defined subset. Use `search_operations`, inspect the result with `get_operation`, then use `call_operation` with its exact operation ID.
@@ -40,6 +34,4 @@ Browser sign-in and device-code connections default to `repo read:user`; `read:o
 
 ## Redirects and Actions logs
 
-Downloads can return a short-lived signed URL in the Location header. Use it without sending account credentials.
-
-After upgrading from an earlier version, re-enter OAuth settings and create new connections. Update saved calls to use the new connections.
+Log, artifact, release-asset and archive downloads answer with a redirect to a short-lived signed URL. Pass `follow_redirects: true` to `call` or `call_operation` to get the content in one step. Switchboard follows the redirect to GitHub's download hosts (`*.githubusercontent.com`, `codeload.github.com` and `*.blob.core.windows.net`) without sending your GitHub credentials. This needs a Switchboard version with redirect following; older versions return the redirect status and `location` header instead.

@@ -8,21 +8,23 @@ Maintained independently from [Switchboard](https://github.com/tader/switchboard
 
 Open **Plugins → Community** in Switchboard and install **GitHub**. Alternatively use **Install from GitHub** with repository `tader/switchboard-plugin-github` and path `plugins/github`. Review the dependency preview and apply it.
 
-Use Switchboard 0.26.0 or later for isolated host APIs. Review the listed destinations before approval. There are no plugin dependencies.
+Dependencies: `oauth2` (^1.0.0), `api-key` (^1.0.0). Missing external dependencies are resolved through the live community catalog; OAuth and API Keys are built into Switchboard.
 
 ## Existing installations
 
-Re-enter OAuth settings and create new connections after upgrading. Replace references to the old connections in saved calls and integrations. Revoke unused tokens at the provider.
+Install this repository before upgrading a Switchboard instance that bundles `github`. The plugin ID, service IDs, authentication methods, settings and persistent data paths are preserved. Installed plugins replace the built-in copy. Existing connections and saved calls continue to work; keep the instance data directory and encryption key.
 
-A personal token works without an OAuth app. For browser sign-in, save the OAuth app client ID and secret in plugin settings and register the displayed callback URL. Device sign-in requires the client ID and device flow enabled on the app. Choose the smallest set of approved scopes under Advanced.
+## Activity previews
 
-The host sends authenticated requests to api.github.com and allows POST uploads to uploads.github.com. The API reference comes from raw.githubusercontent.com. Redirects are returned to the caller. Never forward a token to a download URL. Activity output previews are unavailable in this version.
+With preview storage enabled in Switchboard 0.17.0, an audited, query-free `GET https://api.github.com/user` can retain the top-level account `type` string, up to 32 bytes. This applies to personal access token, browser sign-in and device code connections. Login, email and plan details are outside the projection. The sign-in account lookup is outside activity capture. [GitHub authenticated user response](https://docs.github.com/en/rest/users/users#get-the-authenticated-user)
 
 ## Development
 
-Use Node.js 24 and run `npm ci` and `npm run check`. The active entry point is `isolated.ts`. Switchboard reads the API and sign-in rules from `plugin.json`.
+Use Node.js 24 or newer. Run `npm ci` and `npm run check`. The plugin folder includes local type declarations, so development does not require a Switchboard checkout. Type imports are erased at runtime; shared helpers are provided by `ctx.require()` and the manifest declares compatible versions.
 
 Keep `plugin.json` and `package.json` versions in sync. Commit version changes before tagging a release; `gh release create` does not bump versions. Switchboard follows the branch, tag or commit selected during installation.
+
+To verify the preview with synthetic responses, check out Switchboard v0.17.0 and run `npm ci` there. From this plugin repository, run `SWITCHBOARD_CORE_DIR=../switchboard node --test test/activity-output.test.mjs`. The test provisions disposable preview storage and uses the core auth helpers and audited request path.
 
 ## Releases
 
