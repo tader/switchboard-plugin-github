@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/tader/switchboard-plugin-github/compare/v2.0.0...v3.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#11](https://github.com/tader/switchboard-plugin-github/issues/11))
+
+### Features
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#11](https://github.com/tader/switchboard-plugin-github/issues/11)) ([f44065f](https://github.com/tader/switchboard-plugin-github/commit/f44065ffa3d002bfb142a9e78af92edc71d6afff))
+
 ## [2.0.0](https://github.com/tader/switchboard-plugin-github/compare/v1.3.0...v2.0.0) (2026-12-26)
 
 
